@@ -1,0 +1,48 @@
+name: Capsule checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  capsules:
+    name: ${{ matrix.os }} / Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python: ["3.10", "3.11", "3.12", "3.13"]
+    defaults:
+      run:
+        shell: bash
+    env:
+      PYTHONUTF8: "1"
+      ZANUDA_COURA_SOURCE: ${{ github.workspace }}/_coura_reference
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: petronushowcore-mx/notification-courier
+          ref: f14fa8b028b31ddfddca7707d6370143c84799b6
+          path: _coura_reference
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Check capsule readers
+        run: python -B tests/check_capsules.py
+      - name: Check capsule publication
+        run: python -B tests/check_capsule_publish.py
+      - name: Check the Zanuda CLI
+        run: python -B tests/check_zanuda.py
+      - name: Check current capsule selection
+        run: python -B tests/check_zanuda_current.py
+      - name: Check observer policy
+        run: python -B tests/check_watch_policy.py
