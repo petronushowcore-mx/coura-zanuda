@@ -3,14 +3,14 @@ requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "zanuda"
+name = "coura-zanuda"
 version = "0.1.0"
 description = "Addressed session capsules and a local snapshot publisher"
 readme = "README.md"
 requires-python = ">=3.10"
 license = {file = "LICENSE"}
 authors = [{name = "MxBv"}]
-dependencies = ["coura>=0.1.0"]
+dependencies = ["coura @ git+https://github.com/petronushowcore-mx/notification-courier.git@80192f7f278a918f6e9fcb083bad193a2e5fe713"]
 
 [project.scripts]
 zanuda = "zanuda:main"

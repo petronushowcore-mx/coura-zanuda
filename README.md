@@ -4,7 +4,7 @@
 
 Zanuda restores addressed session context from saved snapshots. Its local publisher updates one personal snapshot while preserving revision ordering and conflict checks. Coura supplies the shared local locking and atomic storage helpers.
 
-Python 3.10 or later and Coura 0.1.0 or later are required. No agent client, account, model, or network connection is needed to read or publish a snapshot.
+Python 3.10 or later is required. The `coura-zanuda` distribution pins Coura 0.2.0. Reading and publishing snapshots use local files without an agent client, account, model, or network connection.
 
 ## Commands
 
@@ -69,3 +69,9 @@ The Python module `zanuda_watch` evaluates three kinds of host evidence. It can 
 A scope names the recipient, task, claim generation, and path to the exact subtask or step. The host supplies verified observations and tracks when the scope or its acceptance criteria change.
 
 Automated monitoring of work commitments is not available in this release.
+
+## Kura Notification Courier family
+
+- [Coura](https://github.com/petronushowcore-mx/notification-courier)
+- [Meta-Coura](https://github.com/petronushowcore-mx/meta-coura)
+- [Coura Chick](https://github.com/petronushowcore-mx/coura-chick)
