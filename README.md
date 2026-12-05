@@ -1,6 +1,6 @@
 # Zanuda
 
-![Zanuda](assets/zanuda.png)
+![Zanuda](assets/zanuda.gif)
 
 Zanuda restores addressed session context from saved snapshots. Its local publisher updates one personal snapshot while preserving revision ordering and conflict checks. Coura supplies the shared local locking and atomic storage helpers.
 
